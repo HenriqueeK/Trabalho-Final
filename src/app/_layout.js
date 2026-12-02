@@ -6,7 +6,7 @@ export default function Layout() {
     <SafeAreaProvider>
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: "#2354D6" },
+          headerStyle: { backgroundColor: "#6B4A2F" },
           headerTintColor: "#FFFFFF",
         }}
       />

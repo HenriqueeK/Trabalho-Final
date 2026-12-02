@@ -7,16 +7,17 @@ export default function Inicio() {
     <SafeAreaView style={styles.tela} edges={["bottom"]}>
       <Stack.Screen options={{ title: "Bestiário" }} />
 
+    <View style={styles.inicio}>
       <View>
-        <Text>Bem Vindo Aventureiro</Text>
-        
+        <Text style={styles.titulo}>Bem-Vindo, Aventureiro!</Text>
       </View>
       <View style={styles.cartao}>
-        <Text style={styles.cartaoTitulo}>Bestiário</Text>
         <Link href="/bestiario" style={styles.link}>
-          Ver Bestiário →
+          Abrir o Bestiário
         </Link>
       </View>
+
+    </View>
 
     </SafeAreaView>
 
@@ -26,9 +27,10 @@ export default function Inicio() {
 const styles = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 16,
-    paddingTop: 16,
+    backgroundColor: "#F4E8D0",
+    paddingHorizontal: 15,
+    justifyContent: "center",
+    alignItems: "center",  
   },
 
   cabecalho: {
@@ -58,11 +60,12 @@ const styles = StyleSheet.create({
   },
 
   cartao: {
-    backgroundColor: "#F1F3F6",
+    backgroundColor: "#FBF3E2",
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     gap: 6,
+    justifyContent: "center",
   },
 
   cartaoTitulo: {
@@ -77,9 +80,31 @@ const styles = StyleSheet.create({
   },
 
   link: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: "#2354D6",
-    marginTop: 4,
+  fontSize: 17,
+  fontFamily: "monospace",
+  color: "#F4E8D0",
+  backgroundColor: "#6B4A2F",
+  borderWidth: 2,
+  borderRadius: 10,
+  paddingVertical: 14,
+  paddingHorizontal: 28,
+  textAlign: "center",
   },
+
+  inicio: {
+    flex: 1,
+    gap: 59,
+    paddingHorizontal: 50,
+    justifyContent: "center"
+  },
+
+  titulo: {
+    fontSize: 40,
+    fontFamily: "monospace",
+    color: "#2B1B0E",
+    textAlign: "center",
+    paddingHorizontal: 8,
+
+  }
+
 });

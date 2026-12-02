@@ -168,7 +168,7 @@ export default function Criatura() {
 const styles = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F4E8D0",
     paddingHorizontal: 16,
     paddingTop: 16,
   },
