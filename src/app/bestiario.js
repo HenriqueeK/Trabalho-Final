@@ -1,6 +1,6 @@
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import {StyleSheet,Text, View, Button, FlatList, TextInput, Alert} from "react-native";
+import {StyleSheet,Text, View, Button, FlatList, TextInput, Alert, Pressable} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Link, Stack } from "expo-router";
 
@@ -107,7 +107,7 @@ export default function Criatura() {
   return (
     <SafeAreaView style={styles.tela} edges={["bottom"]}>
       <Stack.Screen options={{ title: "Minhas Criaturas" }} />
-
+      <View style={styles.formulario}>
       <TextInput
         style={styles.campo}
         value={nome}
@@ -134,7 +134,11 @@ export default function Criatura() {
         placeholder="Poder da Criatura"
       />
 
-      <Button title="Salvar Criatura" color="green" onPress={salvarCriatura} />
+      </View>
+
+      <Pressable title="Salvar Criatura" onPress={salvarCriatura} style={styles.botaoSalvar}>
+       <Text style={styles.botaoSalvarTexto}>Salvar Criatura</Text>
+      </Pressable>
 
       <FlatList
         style={styles.lista}
@@ -147,13 +151,14 @@ export default function Criatura() {
             </Text>
            <View style={styles.botao}>
               <Button
-                title="🖌️"
+                title="✏️"
+                color="#FBF3E2"
                 onPress={() => {
                 editar(item);
                 }}/>
               <Button
-                title="🗑️"
-                color="red"
+                title="✕"
+                color="#8C1F1F"
                 onPress={() => {
                 confirmarExclusao(item);
                 }}/>
@@ -171,16 +176,19 @@ const styles = StyleSheet.create({
     backgroundColor: "#F4E8D0",
     paddingHorizontal: 16,
     paddingTop: 16,
+  
   },
 
   campo: {
     borderWidth: 1,
-    borderColor: "#D9DDE3",
+    borderColor: "#5C3A21",
     borderRadius: 12,
     padding: 12,
     fontSize: 16,
-    color: "#111827",
+    color: "#2B1B0E",
     marginBottom: 12,
+    fontFamily: "monospace",
+    
   },
 
   lista: {
@@ -190,23 +198,53 @@ const styles = StyleSheet.create({
   },
 
   item: {
-    backgroundColor: "#F1F3F6",
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 8,
-    fontSize: 15,
-    color: "#111827",
+    fontFamily: "Cinzel_700Bold", 
+    fontSize: 17, 
+    color: "#2B1B0E"
   },
 
   botaoLateral: {
     flexDirection: "row",
+    alignItems: "center",
     justifyContent: "space-between",
-    alignItems: "center"
+    backgroundColor: "#FBF3E2",
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#D9C7A3",
+    padding: 14,
+    marginBottom: 12,
+    shadowOffset: { width: 0, height: 2 }, elevation: 2,
   },
 
   botao: {
     flexDirection: "row",
-    gap: 10,
-    marginTop: 10
-  }
+    gap: 8,
+  },
+
+  formulario: {
+  backgroundColor: "#FBF3E2",
+  borderRadius: 14,
+  borderWidth: 1,
+  borderColor: "#D9C7A3",
+  padding: 16,
+  marginBottom: 16,
+},
+
+botaoSalvar: {
+  backgroundColor: "#6B4A2F",
+  borderColor: "#D9C7A3",
+  borderWidth: 1.5,
+  borderRadius: 10,
+  paddingVertical: 14,
+  alignItems: "center",
+  marginTop: 4,
+  marginBottom: 12,
+},
+
+botaoSalvarTexto: { 
+  color: "#F4E8D0", 
+  fontSize: 17, 
+  fontFamily: "MedievalSharp_400Regular", 
+  letterSpacing: 0.5 },
+
 });
