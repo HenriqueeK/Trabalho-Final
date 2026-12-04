@@ -14,6 +14,14 @@ export default function Criatura() {
   const [poder, setPoder] = useState("");
   const [idEditando, setIdEditando] = useState(0);
 
+  const nivelPerigo = {
+    1: "Inofensivel",
+    2: "Pouco Perigoso",
+    3: "CUIDADO!!",
+    4: "MUITO CUIDADO!",
+    5: "FOJEEE!",
+  };
+
   async function buscarCriatura() {
     const resposta = await fetch(API_URL);
     const dados = await resposta.json();
@@ -21,24 +29,19 @@ export default function Criatura() {
   }
 
   async function salvarCriatura() {
-    if (nome.trim() === "") {
+    if (nome === "") {
       Alert.alert("Atenção", "Preencha o nome.");
       return;
   }
 
-    if (habitat.trim() === "") {
+    if (habitat === "") {
       Alert.alert("Atenção", "Preencha o habitat.");
       return;
     }
 
-    if (String(perigo).trim() === "") {
-      Alert.alert("Atenção", "Preencha o nível de perigo.");
-      return;
-    }
-
     const nivel = Number(perigo);
-    if (!Number.isInteger(nivel) || nivel < 1 || nivel > 5) {
-      Alert.alert("Atenção", "O perigo deve ser um número de 1 a 5.");
+    if (nivel < 1 || nivel > 5) {
+      Alert.alert("Atenção", "O perigo deve de 1 a 5.");
       return;
     }
 
@@ -104,6 +107,8 @@ export default function Criatura() {
     buscarCriatura();
   }, []);
 
+
+
   return (
     <SafeAreaView style={styles.tela} edges={["bottom"]}>
       <Stack.Screen options={{ title: "Minhas Criaturas" }} />
@@ -147,7 +152,7 @@ export default function Criatura() {
 
           <View style={styles.botaoLateral}>
             <Text style={styles.item}>
-                {item.id} - {item.nome} -   {item.habitat} - {item.perigo} - {item.poder}
+                {item.id} - {item.nome} -   {item.habitat} - {item.perigo} {nivelPerigo[item.perigo]} - {item.poder}
             </Text>
            <View style={styles.botao}>
               <Button
@@ -198,6 +203,7 @@ const styles = StyleSheet.create({
   },
 
   item: {
+    flex: 1,
     fontFamily: "Cinzel_700Bold", 
     fontSize: 17, 
     color: "#2B1B0E"
